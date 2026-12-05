@@ -19,7 +19,7 @@ check_default() {
 
 # --- コマンド ---
 echo "コマンド"
-for cmd in brew chezmoi mise git gh nvim node npm bun pnpm python3 codex; do
+for cmd in brew chezmoi mise git gh nvim node npm bun pnpm python3 codex eza bat rg fd fzf zoxide delta jq; do
   path=$(resolve "$cmd")
   if [ -n "$path" ]; then ok "$cmd -> $path"; else ng "$cmd が見つからない"; fi
 done

@@ -24,6 +24,43 @@ autoload -Uz compinit && compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
 # --- ツール ---
 eval "$(mise activate zsh)"
+# z <名前の一部> でよく行くディレクトリへ移動（zi で候補から選ぶ）
+eval "$(zoxide init zsh)"
+# Ctrl-R: 履歴をあいまい検索 / Ctrl-T: ファイルを選んで貼り付け / Alt-C: ディレクトリへ移動
+source <(fzf --zsh)
+# fzf のファイル候補は fd で（.gitignore を見て隠しファイルも含める）
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # --- エイリアス ---
-alias la='ls -al'
+# 標準コマンドの代わり。元のコマンドは \ls や command ls で使える
+alias ls='eza --group-directories-first'
+alias la='eza -la --group-directories-first --git'
+alias ll='eza -l --group-directories-first --git'
+alias tree='eza --tree --git-ignore'
+# cat は行番号や装飾なしで色だけ付ける（コピーしやすいように）。装飾ありは bat で
+alias cat='bat --paging=never --style=plain'
+# grep と find はオプションが違うので置き換えず、rg と fd を直接使う
+
+# --- プロンプト ---
+# 1行目: パス（深いときは末尾3階層）+ gitブランチ / 2行目: 入力行
+#   例)  ~/dev/myapp  main +!
+#        ❯
+# ブランチ横の記号: + = ステージ済みの変更あり / ! = 未ステージの変更あり
+# ❯ は直前のコマンドが失敗すると赤になる
+autoload -Uz vcs_info add-zsh-hook
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '%F{green}+'
+zstyle ':vcs_info:git:*' unstagedstr '%F{yellow}!'
+zstyle ':vcs_info:git:*' formats ' %F{magenta} %b%f %c%u%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{magenta} %b%f %F{red}(%a)%f %c%u%f'
+add-zsh-hook precmd vcs_info
+
+# コマンド出力とプロンプトの間に空行を入れて見やすくする（起動直後は入れない）
+_prompt_newline() { [[ -n $_prompt_drawn ]] && print; _prompt_drawn=1 }
+add-zsh-hook precmd _prompt_newline
+
+setopt prompt_subst
+PROMPT='%F{cyan}%B%3~%b%f${vcs_info_msg_0_}
+%(?.%F{green}.%F{red})❯%f '

@@ -46,10 +46,15 @@ defaults write com.apple.dock tilesize -int 36
 defaults write com.apple.dock orientation -string "bottom"
 # 操作スペースを使用状況で並べ替えない
 defaults write com.apple.dock mru-spaces -bool false
+# カーソルを乗せたアイコンを拡大する
+defaults write com.apple.dock magnification -bool true
+defaults write com.apple.dock largesize -int 62
+# しまうときのエフェクトはスケール
+defaults write com.apple.dock mineffect -string "scale"
 
 # --- Finder ---
-# リスト表示
-defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
+# カラム表示
+defaults write com.apple.finder FXPreferredViewStyle -string "clmv"
 # 新規ウィンドウはホームを開く
 defaults write com.apple.finder NewWindowTarget -string "PfHm"
 # パスバーを表示
@@ -58,6 +63,10 @@ defaults write com.apple.finder ShowPathbar -bool true
 defaults write com.apple.finder ShowStatusBar -bool true
 # フォルダを先頭に並べる
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
+# サイドバーに最近使ったタグを出さない
+defaults write com.apple.finder ShowRecentTags -bool false
+# ゴミ箱の項目は30日後に削除
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
 # 拡張子変更時の警告を出さない
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 # 検索は現在のフォルダから
@@ -65,6 +74,10 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 # ネットワークドライブと USB に .DS_Store を作らない
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
+
+# --- ウインドウ ---
+# タイル表示したウインドウの間に隙間を空けない
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
 # --- スクリーンショット ---
 # 保存先

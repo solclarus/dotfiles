@@ -12,6 +12,20 @@
 [init]
 	defaultBranch = main
 
+# --- diff の表示（delta） ---
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true    # n / N で次 / 前のファイルへ
+	line-numbers = true
+
+[merge]
+	conflictStyle = zdiff3
+
 # --- 署名（1Password の SSH 鍵） ---
 [commit]
 	gpgsign = true
