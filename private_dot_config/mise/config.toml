@@ -6,6 +6,7 @@ bun = "latest"
 pnpm = "latest"
 python = "3.13"
 "npm:@openai/codex" = "latest"
+"npm:cf" = "1.0.0-rc.7"
 
 [settings]
 # .nvmrc や .python-version も読む
